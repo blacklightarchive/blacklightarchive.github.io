@@ -1,0 +1,9 @@
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+.bundle/
+assets/lib/
+/assets/img/*
+!/assets/img/blacklightarchive.png
+googlef7fb8cb6cfb11278.html
