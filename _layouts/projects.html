@@ -10,8 +10,8 @@ layout: default
       <span class="cat">{% if project.category.first %}{{ project.category | join: " / " }}{% else %}{{ project.category }}{% endif %}</span>
       <span class="project-link">{% if project.repo_url == site.social.links.first %}OUR GITHUB →{% else %}GITHUB →{% endif %}</span>
     </div>
-    <h2>{{ project.title }}</h2>
-    <p>{{ project.description }}</p>
+    <div class="project-main"><h2>{{ project.title }}</h2>
+    <p>{{ project.description }}</p></div>
     <div class="project-tech">
       {% for technology in project.technologies %}
       <span>{{ technology }}</span>

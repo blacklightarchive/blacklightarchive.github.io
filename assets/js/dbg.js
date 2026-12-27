@@ -31,7 +31,8 @@
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var size = function () { return Math.max(70, Math.min(190, stage.clientWidth * 0.15)); };
     var at = { x: -200, y: stage.clientHeight * 0.3, r: size() };
-    var to = { x: stage.clientWidth * 0.52, y: stage.clientHeight * 0.8, r: at.r };
+    var rest = (stage.getAttribute('data-rest') || '0.52 0.8').split(' '); // where the lamp stops, as parts of the width and height
+    var to = { x: stage.clientWidth * rest[0], y: stage.clientHeight * rest[1], r: at.r };
     var ease = 0.045, frame = 0;
     var paint = function () {
       stage.style.setProperty('--lx', at.x + 'px');
@@ -74,9 +75,9 @@
 
   // hovered blocks light up from the point where the pointer came in
   document.addEventListener('pointerover', function (e) {
-    var box = e.target.closest('.card, .list a, .project-card, .post-nav a, .chips a, .more-link');
+    var box = e.target.closest('.card, .list a, .slabs a, .project-card, .post-nav a, .chips a, .more-link');
     if (!box || box.contains(e.relatedTarget)) return;
-    var lightOn = box.querySelector('.bits') || box, b = lightOn.getBoundingClientRect();
+    var lightOn = box.matches('.card') && box.querySelector('.bits') || box, b = lightOn.getBoundingClientRect();
     box.style.setProperty('--mx', (e.clientX - b.left) + 'px');
     box.style.setProperty('--my', (e.clientY - b.top) + 'px');
   });
@@ -180,6 +181,15 @@
 
   var prose = $('prose');
   if (prose) {
+    // how far into the post you are, shown on the header edge
+    var siteHead = document.querySelector('.site-head'), body = $('post-body');
+    var read = function () {
+      var b = body.getBoundingClientRect(), span = b.height - window.innerHeight * 0.6;
+      siteHead.style.setProperty('--read', Math.max(0, Math.min(1, span > 0 ? (window.innerHeight * 0.4 - b.top) / span : 0)));
+    };
+    siteHead.classList.add('reading');
+    window.addEventListener('scroll', read, { passive: true }); read();
+
     // numbered h2 badges
     var n = 0;
     [].forEach.call(prose.querySelectorAll('h2'), function (h) {

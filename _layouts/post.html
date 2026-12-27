@@ -25,7 +25,7 @@ layout: default
 </article>
 
 <nav aria-label="More posts" class="post-nav">
-  {%- if page.previous -%}<a href="{{ page.previous.url | relative_url }}"><small>← OLDER</small><b>{{ page.previous.title | escape }}</b></a>{%- else -%}<span></span>{%- endif -%}
-  {%- if page.next -%}<a class="nx" href="{{ page.next.url | relative_url }}"><small>NEWER →</small><b>{{ page.next.title | escape }}</b></a>{%- endif -%}
+  {%- if page.previous -%}<a href="{{ page.previous.url | relative_url }}">{% include dbg-cover.html title=page.previous.title %}<small>← OLDER</small><b>{{ page.previous.title | escape }}</b></a>{%- endif -%}
+  {%- if page.next -%}<a class="nx" href="{{ page.next.url | relative_url }}">{% include dbg-cover.html title=page.next.title %}<small>NEWER →</small><b>{{ page.next.title | escape }}</b></a>{%- endif -%}
 </nav>
 </div>

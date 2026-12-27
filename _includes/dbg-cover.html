@@ -4,7 +4,7 @@
   Pass title=...  Nothing to fill in: set `image:` in the post to show a picture instead.
 {%- endcomment -%}
 {%- capture cv_ascii -%}{% raw %}!"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~{% endraw %}{%- endcapture -%}
-{%- assign cv_text = include.title | strip_html | truncate: 48, '' | upcase -%}
+{%- assign cv_text = include.title | strip_html | truncate: 72, '' | upcase -%}
 {%- assign cv_chars = cv_text | split: '' -%}
 {%- capture cv_d -%}{%- for ch in cv_chars -%}
   {%- if ch == ' ' -%}{%- assign n = 32 -%}{%- else -%}{%- assign n = cv_ascii | split: ch | first | size | plus: 33 -%}{%- endif -%}

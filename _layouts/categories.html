@@ -3,10 +3,10 @@ layout: default
 ---
 {%- assign sorted = site.categories | sort -%}
 <div class="wrap">
-  <div class="page-head"><h1><mark>Categories</mark></h1><p>{{ sorted | size }} categories.</p></div>
-  <div class="chips">
+  <div class="page-head"><h1><mark>Categories</mark></h1><p>{{ sorted | size }} categories. Browse <a href="{{ '/tags/' | relative_url }}">tags</a> or <a href="{{ '/archives/' | relative_url }}">all posts</a>.</p></div>
+  <div class="slabs">
   {%- for c in sorted -%}{%- assign cs = c[0] | slugify | url_encode -%}
-    <a href="{{ '/categories/' | append: cs | append: '/' | relative_url }}">{{ c[0] }}<i>{{ c[1] | size }}</i></a>
+    <a href="{{ '/categories/' | append: cs | append: '/' | relative_url }}"><b>{{ c[0] }}</b><span class="count">{{ c[1] | size }}<small> {% if c[1].size == 1 %}post{% else %}posts{% endif %}</small></span><span class="latest">Latest: {{ c[1].first.title | escape }}</span></a>
   {%- endfor -%}
   </div>
 </div>
