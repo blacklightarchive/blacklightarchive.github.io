@@ -2,6 +2,7 @@
 layout: default
 ---
 <div class="wrap">
-  <div class="page-head"><h1><mark>Archives</mark></h1><p>{{ site.posts | size }} posts, newest first.</p></div>
+  <div class="page-head"><h1><mark>Archives</mark></h1><p>{{ site.posts | size }} posts, newest first. Browse <a href="{{ '/categories/' | relative_url }}">categories</a> or <a href="{{ '/tags/' | relative_url }}">tags</a>.</p></div>
+  <div class="finder" id="finder" hidden><label for="find">Search titles, categories and tags</label><input id="find" type="search" autocomplete="off" spellcheck="false"><p id="found" role="status"></p></div>
   {% include dbg-list.html posts=site.posts %}
 </div>

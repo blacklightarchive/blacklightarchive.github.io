@@ -7,9 +7,10 @@ layout: default
 <div class="wrap">
 <article class="art">
   <div class="hd">
-    <span class="cat">{{ page.categories | join: ' / ' }}</span>
-    <h1>{{ page.title }}</h1>
+    {% if page.categories.size > 0 %}<span class="cat">{% for c in page.categories %}<a href="{{ c | slugify | url_encode | prepend: '/categories/' | append: '/' | relative_url }}">{{ c }}</a>{% unless forloop.last %} / {% endunless %}{% endfor %}</span>{% endif %}
+    <h1>{{ page.title | escape }}</h1>
     <div class="meta">
+      {%- if page.author -%}{%- assign who = site.data.authors[page.author] -%}<span>BY {{ who.name | default: page.author | escape }}</span>{%- endif -%}
       <span>{{ page.date | date: '%d.%m.%Y' }}</span><span>{{ mins }} MIN</span>
       {%- for t in page.tags limit:8 -%}{%- assign ts = t | slugify | url_encode -%}<a href="{{ '/tags/' | append: ts | append: '/' | relative_url }}">#{{ t }}</a>{%- endfor -%}
     </div>
@@ -19,12 +20,12 @@ layout: default
     <div class="prose" id="prose">
 {{ content }}
     </div>
-    {%- unless page.toc == false -%}<aside class="toc" id="toc"><div class="t">ON THIS PAGE</div><ol id="toc-list"></ol></aside>{%- endunless -%}
+    {%- unless page.toc == false -%}<aside class="toc" id="toc"><button type="button" class="t" aria-expanded="false">ON THIS PAGE</button><ol id="toc-list"></ol></aside>{%- endunless -%}
   </div>
 </article>
 
-<nav class="post-nav">
-  {%- if page.previous -%}<a href="{{ page.previous.url | relative_url }}"><small>← OLDER</small><b>{{ page.previous.title }}</b></a>{%- else -%}<span></span>{%- endif -%}
-  {%- if page.next -%}<a class="nx" href="{{ page.next.url | relative_url }}"><small>NEWER →</small><b>{{ page.next.title }}</b></a>{%- endif -%}
+<nav aria-label="More posts" class="post-nav">
+  {%- if page.previous -%}<a href="{{ page.previous.url | relative_url }}"><small>← OLDER</small><b>{{ page.previous.title | escape }}</b></a>{%- else -%}<span></span>{%- endif -%}
+  {%- if page.next -%}<a class="nx" href="{{ page.next.url | relative_url }}"><small>NEWER →</small><b>{{ page.next.title | escape }}</b></a>{%- endif -%}
 </nav>
 </div>

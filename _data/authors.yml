@@ -1,0 +1,5 @@
+# Optional. Add a writer here, then put "author: handle" in a post to show "BY Name".
+# Posts without an author line look the same as before.
+#
+# handle:
+#   name: Display Name
