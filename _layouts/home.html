@@ -1,16 +1,29 @@
 ---
 layout: default
 ---
-<section class="wrap hero">
-  <div>
-    <h1>Exposing <mark>threats</mark>. Understanding risk.</h1>
-    <p>Blacklight Archive is a security research group focused on malware analysis, threat research, vulnerability discovery, and practical defensive insight.</p>
+<section class="hero" aria-label="Introduction">
+  <div class="stage" id="stage">
+    <div class="wrap">
+      <h1><span>Exposing</span> <span><mark>threats</mark>.</span> <span>Understanding</span> <span>risk.</span></h1>
+    </div>
+    <!-- written in invisible ink: only shows where the blacklight is -->
+    <div class="uv"><ol class="wrap" aria-label="How we work">
+      <li>Preserve evidence</li>
+      <li>Reproduce behavior</li>
+      <li>Separate fact from assumption</li>
+      <li>Document findings</li>
+      <li>Disclose responsibly</li>
+    </ol></div>
   </div>
-  <div class="id">
-    <img src="{{ site.avatar | relative_url }}" alt="Blacklight Archive">
+  <div class="wrap id-wrap"><div class="id">
+    <div class="paper"><img src="{{ site.avatar | relative_url }}" alt="Blacklight Archive"></div>
     <div class="row"><span>GROUP</span><b>Blacklight Archive</b></div>
     <div class="row"><span>DISCIPLINES</span><b>Malware / Threat / Vulnerability</b></div>
     <div class="row"><span>MISSION</span><b>Research with evidence</b></div>
+  </div></div>
+  <div class="wrap intro">
+    <p>Blacklight Archive is a security research group focused on malware analysis, threat research, vulnerability discovery, and practical defensive insight.</p>
+    <button type="button" class="lamp" id="lamp" hidden>Turn on the blacklight</button>
   </div>
 </section>
 
@@ -20,7 +33,7 @@ layout: default
 {%- if f -%}
   {%- include dbg-meta.html post=f -%}
   <a class="big" href="{{ f.url | relative_url }}">
-    <div class="im"><img src="{{ p_img | relative_url }}" alt="{{ f.title | escape }}"><span class="sticker">NEW DROP!</span></div>
+    <div class="im">{% if p_img == site.avatar %}{% include dbg-cover.html title=f.title %}{% else %}<img src="{{ p_img | relative_url }}" alt="{{ f.title | escape }}">{% endif %}<span class="sticker">NEW DROP!</span></div>
     <div class="tx"><span class="cat">{{ p_cat }}</span><h2>{{ f.title | escape }}</h2><p>{{ p_desc }}</p>
       <div class="more"><span>{{ f.date | date: '%d %b %Y' }} / {{ p_mins }} MIN</span><span>READ →</span></div></div>
   </a>
@@ -35,7 +48,7 @@ layout: default
   {%- for p in posts offset:1 limit:site.home_posts -%}
     {%- include dbg-meta.html post=p -%}
     <a class="card" href="{{ p.url | relative_url }}" data-c="{{ p_cat | slugify }}">
-      <div class="im"><img src="{{ p_img | relative_url }}" alt="{{ p.title | escape }}" loading="lazy"></div>
+      <div class="im">{% if p_img == site.avatar %}{% include dbg-cover.html title=p.title %}{% else %}<img src="{{ p_img | relative_url }}" alt="{{ p.title | escape }}" loading="lazy">{% endif %}</div>
       <div class="bd"><span class="cat">{{ p_cat }}</span><h4>{{ p.title | escape }}</h4><p>{{ p_desc }}</p>
         <div class="ft"><span>{{ p.date | date: '%d %b %Y' }}</span><span>{{ p_mins }} MIN →</span></div></div>
     </a>

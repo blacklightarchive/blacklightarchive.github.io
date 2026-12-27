@@ -25,6 +25,62 @@
     }, true);
   }
 
+  // the blacklight: follows the pointer over the headline, or lights the whole stage from the button
+  var stage = $('stage'), lamp = $('lamp');
+  if (stage && lamp) {
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var size = function () { return Math.max(70, Math.min(190, stage.clientWidth * 0.15)); };
+    var at = { x: -200, y: stage.clientHeight * 0.3, r: size() };
+    var to = { x: stage.clientWidth * 0.52, y: stage.clientHeight * 0.8, r: at.r };
+    var ease = 0.045, frame = 0;
+    var paint = function () {
+      stage.style.setProperty('--lx', at.x + 'px');
+      stage.style.setProperty('--ly', at.y + 'px');
+      stage.style.setProperty('--lr', at.r + 'px');
+    };
+    var step = function () {
+      var far = 0;
+      ['x', 'y', 'r'].forEach(function (k) { var d = to[k] - at[k]; at[k] += d * ease; far = Math.max(far, Math.abs(d)); });
+      if (far < 0.5) { at.x = to.x; at.y = to.y; at.r = to.r; frame = 0; } else frame = requestAnimationFrame(step);
+      paint();
+    };
+    var move = function (speed) {
+      ease = speed;
+      if (still) { at.x = to.x; at.y = to.y; at.r = to.r; paint(); }
+      else if (!frame) frame = requestAnimationFrame(step);
+    };
+    var lit = function () { return lamp.classList.contains('on'); };
+    var full = function () { return Math.hypot(stage.clientWidth, stage.clientHeight); };
+    var aim = function (e) {
+      if (lit()) return;
+      var b = stage.getBoundingClientRect();
+      to.x = e.clientX - b.left; to.y = e.clientY - b.top; move(0.22);
+    };
+    stage.addEventListener('pointermove', aim);
+    stage.addEventListener('pointerdown', aim);
+    lamp.hidden = false;
+    lamp.addEventListener('click', function () {
+      var on = !lit();
+      lamp.classList.toggle('on', on);
+      lamp.textContent = on ? 'Turn off the blacklight' : 'Turn on the blacklight';
+      to.r = on ? full() : size(); move(0.12);
+    });
+    window.addEventListener('resize', function () {
+      to.x = Math.min(to.x, stage.clientWidth * 0.9); to.y = Math.min(to.y, stage.clientHeight * 0.9);
+      to.r = lit() ? full() : size(); move(0.22);
+    });
+    move(0.045);
+  }
+
+  // hovered blocks light up from the point where the pointer came in
+  document.addEventListener('pointerover', function (e) {
+    var box = e.target.closest('.card, .list a, .project-card, .post-nav a, .chips a, .more-link');
+    if (!box || box.contains(e.relatedTarget)) return;
+    var lightOn = box.querySelector('.bits') || box, b = lightOn.getBoundingClientRect();
+    box.style.setProperty('--mx', (e.clientX - b.left) + 'px');
+    box.style.setProperty('--my', (e.clientY - b.top) + 'px');
+  });
+
   // home filters
   var flt = $('flt'), grid = $('grid'), empty = $('empty');
   if (flt && grid) {

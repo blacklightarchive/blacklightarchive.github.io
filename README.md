@@ -19,6 +19,8 @@ Open `http://127.0.0.1:4000/` to preview the site.
 2. Copy a file in `_posts/`, rename it `YYYY-MM-DD-Title.md`, and change the text at the top and the body.
 3. Push to `main`. The site updates by itself.
 
+Leave `image:` as the logo and the post gets a cover drawn from its title. Point it at your own picture to use that instead.
+
 Starter files for a malware write-up and a vulnerability advisory are in `_drafts/`. Files in that folder are never published. Copy one into `_posts/` with a dated name to use it.
 
 Put HTML and script payloads in backticks or a code block, because plain HTML in the body runs on the page. Two tags that differ only in symbols, such as `c` and `c++`, share one tag page, so write `cpp`.
