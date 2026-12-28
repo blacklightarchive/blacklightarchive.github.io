@@ -15,7 +15,7 @@ layout: default
       {%- for t in page.tags limit:8 -%}{%- assign ts = t | slugify | url_encode -%}<a href="{{ '/tags/' | append: ts | append: '/' | relative_url }}">#{{ t }}</a>{%- endfor -%}
     </div>
   </div>
-  {% if p_img == site.avatar %}{% include dbg-cover.html title=page.title %}{% else %}<img class="cover" src="{{ p_img | relative_url }}" alt="{{ page.title | escape }}">{% endif %}
+  {% unless p_img == site.avatar %}<img class="cover" src="{{ p_img | relative_url }}" alt="{{ page.title | escape }}">{% endunless %}
   <div class="body{% if page.toc == false %} no-toc{% endif %}" id="post-body">
     <div class="prose" id="prose">
 {{ content }}
@@ -25,7 +25,7 @@ layout: default
 </article>
 
 <nav aria-label="More posts" class="post-nav">
-  {%- if page.previous -%}<a href="{{ page.previous.url | relative_url }}">{% include dbg-cover.html title=page.previous.title %}<small>← OLDER</small><b>{{ page.previous.title | escape }}</b></a>{%- endif -%}
-  {%- if page.next -%}<a class="nx" href="{{ page.next.url | relative_url }}">{% include dbg-cover.html title=page.next.title %}<small>NEWER →</small><b>{{ page.next.title | escape }}</b></a>{%- endif -%}
+  {%- if page.previous -%}<a href="{{ page.previous.url | relative_url }}"><small>← OLDER</small><b>{{ page.previous.title | escape }}</b></a>{%- endif -%}
+  {%- if page.next -%}<a class="nx" href="{{ page.next.url | relative_url }}"><small>NEWER →</small><b>{{ page.next.title | escape }}</b></a>{%- endif -%}
 </nav>
 </div>

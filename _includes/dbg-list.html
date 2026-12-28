@@ -7,6 +7,6 @@
     <div class="year">{{ y }}</div><div class="list">
     {%- assign last_year = y -%}
   {%- endif -%}
-  <a href="{{ p.url | relative_url }}" data-find="{{ p.title | append: ' ' | append: p.description | downcase | escape }} {{ p.categories | join: ' ' | downcase | escape }} {{ p.tags | join: ' ' | downcase | escape }}">{% include dbg-cover.html title=p.title %}<span class="d">{{ p.date | date: '%d %b' }}</span><b>{{ p.title | escape }}</b>{% if p.categories.size > 0 %}<span class="cat">{{ p.categories | last }}</span>{% endif %}</a>
+  <a href="{{ p.url | relative_url }}" data-find="{{ p.title | append: ' ' | append: p.description | downcase | escape }} {{ p.categories | join: ' ' | downcase | escape }} {{ p.tags | join: ' ' | downcase | escape }}"><span class="d">{{ p.date | date: '%d %b' }}</span><b>{{ p.title | escape }}</b>{% if p.categories.size > 0 %}<span class="cat">{{ p.categories | last }}</span>{% endif %}</a>
   {%- if forloop.last -%}</div>{%- endif -%}
 {%- endfor -%}

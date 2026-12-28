@@ -1,6 +1,6 @@
 {%- comment -%}
   Cover for a post that has no picture of its own (its image is still the logo).
-  The title is punched as a data card: one column per letter, its 7 ASCII bits from top to bottom.
+  The title is punched as a data card: one column per letter, its 7 ASCII bits from top to bottom. Shown on the home page.
   Pass title=...  Nothing to fill in: set `image:` in the post to show a picture instead.
 {%- endcomment -%}
 {%- capture cv_ascii -%}{% raw %}!"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~{% endraw %}{%- endcapture -%}
@@ -13,4 +13,4 @@
     {%- if bit == 1 -%}M{{ forloop.parentloop.index0 }}.14 {{ row }}.12h.72v.76h-.72z{%- endif -%}
   {%- endfor -%}
 {%- endfor -%}{%- endcapture -%}
-<div class="bits" aria-hidden="true" style="--n:{{ cv_chars | size }}"><svg viewBox="0 0 {{ cv_chars | size }} 7" preserveAspectRatio="none"><path d="{{ cv_d }}"/></svg><div class="keys">{% for ch in cv_chars %}<i>{{ ch | escape }}</i>{% endfor %}</div></div>
+<div class="bits" aria-hidden="true"><svg viewBox="0 0 {{ cv_chars | size }} 7" preserveAspectRatio="none"><path d="{{ cv_d }}"/></svg></div>

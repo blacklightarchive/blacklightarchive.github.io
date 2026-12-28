@@ -3,6 +3,7 @@
   <a class="logo" href="{{ '/' | relative_url }}">BLACKLIGHT</a>
   <nav aria-label="Main" class="site-nav" id="site-nav">
     <a href="{{ '/' | relative_url }}"{% if u == '/' or page.layout == 'post' %} class="on"{% endif %}>Research</a>
+    <a href="{{ '/archives/' | relative_url }}"{% if u contains '/archives/' or u contains '/categories/' or u contains '/tags/' %} class="on"{% endif %}>Archives</a>
     <a href="{{ '/projects/' | relative_url }}"{% if u contains '/projects/' %} class="on"{% endif %}>Projects</a>
     <a href="{{ '/about/' | relative_url }}"{% if u contains '/about/' %} class="on"{% endif %}>About</a>
   </nav>
