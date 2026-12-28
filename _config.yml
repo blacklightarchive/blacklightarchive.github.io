@@ -28,9 +28,6 @@ url: "https://blacklightarchive.github.io"
 github:
   username: blacklightarchive
 
-twitter:
-  username:
-
 social:
   name: Blacklight Archive
   email: # private inbox for vulnerability reports; shown on the About page once filled in
@@ -141,7 +138,8 @@ pwa:
     deny_paths:
       # - "/example"  # URLs match `<SITE_URL>/example/*` will not be cached by the PWA
 
-home_posts: 10 # posts in the home page grid; the rest are on /archives/
+accent: purple # the one bright colour: green or purple
+home_posts: 9 # posts on the home page after the newest one; the rest are on /archives/
 
 # The base URL of your site
 baseurl: ""

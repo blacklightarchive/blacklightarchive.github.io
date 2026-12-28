@@ -2,14 +2,17 @@
 layout: default
 ---
 <div class="wrap{% if page.permalink == '/labs/' %} labs-page{% endif %}">
-  <div class="page-head"><h1>{{ page.title }}</h1></div>
+  <div class="page-head"><h1{% if page.title.size > 10 %} class="long"{% endif %}>{{ page.title | escape }}</h1></div>
   {% if page.permalink == '/labs/' or page.permalink == '/projects/' %}
   <div class="prose">
 {{ content }}
   </div>
   {% else %}
   <div class="boxed"><div class="prose">
-{{ content }}
+{%- comment -%} "- **Name:** text" lists become boxes with the name as a heading, so only there the colon goes {%- endcomment -%}
+{%- comment -%} the page already has its h1, so one in the text steps down {%- endcomment -%}
+{%- assign items = content | replace: '<h1', '<h2 data-top' | replace: '</h1>', '</h2>' | split: '<li><strong>' -%}
+{%- for i in items -%}{%- if forloop.first -%}{{ i }}{%- else -%}{%- assign name = i | split: '</strong>' | first -%}{%- assign whole = name | append: '</strong>' -%}{%- assign bare = whole | replace: ':</strong>', '</strong>' -%}<li><strong>{{ i | replace_first: whole, bare }}{%- endif -%}{%- endfor -%}
   </div></div>
   {% endif %}
 </div>

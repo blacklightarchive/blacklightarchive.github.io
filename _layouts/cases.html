@@ -1,0 +1,26 @@
+---
+layout: default
+---
+{%- assign n = site.case_files.size -%}
+<div class="wrap">
+  <div class="page-head"><h1>Case Files</h1><p>{{ n }} {% if n == 1 %}case{% else %}cases, highest number first{% endif %}. Numbers are never reused.</p></div>
+  <div class="cases">
+  {%- for p in site.case_files %}
+    {%- include dbg-meta.html post=p %}
+    <a href="{{ p.url | relative_url }}">
+      <span class="no"><small>BLA-</small>{{ p.case_id | remove: 'BLA-' }}</span>
+      <span class="tx"><b>{{ p.title | escape }}</b><span class="ds">{{ p_desc }}</span></span>
+      <span class="ft"><span>{{ p.categories | last | default: 'Research' | escape }}</span>{% if p.confidence %}<span>Confidence: {{ p.confidence | escape }}</span>{% endif %}<span>{% if p.last_checked %}Checked {{ p.last_checked | date: '%d %b %Y' }}{% else %}Published {{ p.date | date: '%d %b %Y' }}{% endif %}</span></span>
+    </a>
+  {%- endfor %}
+  </div>
+  <section class="sure" id="confidence">
+    <h2>What confidence means</h2>
+    <dl>
+      <div><dt>High</dt><dd>We saw it ourselves, repeated it, and found nothing that disagrees. It can still be wrong.</dd></div>
+      <div><dt>Moderate</dt><dd>The evidence fits, but part of it is untested or comes from one source.</dd></div>
+      <div><dt>Low</dt><dd>A lead. Check it yourself before you act on it.</dd></div>
+    </dl>
+    <p>“Last checked” is the last time we went back over the findings, not the last time we fixed a typo.</p>
+  </section>
+</div>

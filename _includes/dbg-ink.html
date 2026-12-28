@@ -1,0 +1,16 @@
+{%- comment -%} Invisible Ink: an optional puzzle at the end of a post, from puzzle: in its settings. Works without JavaScript. {%- endcomment -%}
+{%- assign z = page.puzzle -%}
+{%- if z.text and z.text != '' %}
+<section class="ink" aria-label="Optional puzzle">
+  <div class="ink-say"><b>Optional puzzle</b><p>Just for fun, with made-up data. It isn’t part of the {% if page.case_id %}case{% else %}research{% endif %}.</p></div>
+  <details>
+    <summary><span class="off">Turn on the blacklight</span><span class="on">Turn off the blacklight</span></summary>
+    <div class="ink-in">
+      <h2>{{ z.text | escape }}</h2>
+      {%- if z.code %}<pre>{{ z.code | strip | escape }}</pre>{% endif %}
+      {%- if z.hint %}<details><summary>Show a hint</summary><p>{{ z.hint | escape }}</p></details>{% endif %}
+      {%- if z.answer %}<details><summary>Show the answer</summary><p>{{ z.answer | escape }}</p></details>{% endif %}
+    </div>
+  </details>
+</section>
+{%- endif %}

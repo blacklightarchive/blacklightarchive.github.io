@@ -5,12 +5,13 @@ permalink: /404.html
 ---
 
 <section class="hero lost">
-  <div class="stage" id="stage" data-rest="0.8 0">
+  <div class="stage" id="stage">
     <div class="wrap"><h1><span>404</span> <span>Nothing here.</span></h1></div>
     <div class="uv"><div class="wrap"><p>The page moved,</p><p>or it never existed.</p></div></div>
-  </div>
-  <div class="wrap intro">
-    <div class="ways"><a class="more-link" href="{{ '/' | relative_url }}">GO TO THE HOME PAGE</a> <a class="more-link" href="{{ '/archives/' | relative_url }}">SEE ALL POSTS</a></div>
-    <button type="button" class="lamp" id="lamp" hidden>Turn on the blacklight</button>
+    <div class="wrap lamp-wrap"><button type="button" class="lamp" id="lamp" hidden>Turn on the blacklight</button></div>
   </div>
 </section>
+<nav class="rows" aria-label="Ways out">
+  <a class="go" href="{{ '/' | relative_url }}"><div class="wrap"><b>Go to the home page →</b></div></a>
+  <a class="go" href="{{ '/archives/' | relative_url }}"><div class="wrap"><b>See all posts →</b></div></a>
+</nav>

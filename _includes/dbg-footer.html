@@ -1,8 +1,15 @@
 <footer class="site-foot"><div class="wrap">
   <div class="huge">BLA</div>
-  <div class="ln">
-    <a href="https://github.com/blacklightarchive" target="_blank" rel="noopener">GITHUB</a>
+  <nav class="ln" aria-label="Footer">
+    <a href="{{ '/' | relative_url }}#research">Research</a>
+    <a href="{{ '/archives/' | relative_url }}">Archives</a>
+    {%- if site.case_files.size > 0 %}
+    <a href="{{ '/cases/' | relative_url }}">Cases</a>{% endif %}
+    <a href="{{ '/projects/' | relative_url }}">Projects</a>
+    <a href="{{ '/about/' | relative_url }}">About</a>{% if site.social.email %}
+    <a href="{{ '/about/' | relative_url }}#contact">Contact</a>{% endif %}
+    <a href="https://github.com/blacklightarchive" target="_blank" rel="noopener">GitHub</a>
     <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-    <span>© {{ 'now' | date: '%Y' }}</span>
-  </div>
+  </nav>
+  <span class="yr">© {{ 'now' | date: '%Y' }} {{ site.title }}. {{ site.tagline }}.</span>
 </div></footer>

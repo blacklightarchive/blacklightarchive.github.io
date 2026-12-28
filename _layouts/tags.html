@@ -2,11 +2,11 @@
 layout: default
 ---
 {%- assign sorted = site.tags | sort -%}
-<div class="wrap">
-  <div class="page-head"><h1><mark>Tags</mark></h1><p>{{ sorted | size }} tags.</p></div>
-  <div class="chips">
+<div class="wrap split">
+  {% include dbg-pane.html title="Tags" note="A to Z." at="tags" %}
+  <div class="list tags">
   {%- for t in sorted -%}{%- assign ts = t[0] | slugify | url_encode -%}
-    <a href="{{ '/tags/' | append: ts | append: '/' | relative_url }}">#{{ t[0] }}<i>{{ t[1] | size }}</i></a>
+    <a href="{{ '/tags/' | append: ts | append: '/' | relative_url }}"><b>#{{ t[0] | escape }}</b><span class="d">{{ t[1] | size }} {% if t[1].size == 1 %}post{% else %}posts{% endif %}</span></a>
   {%- endfor -%}
   </div>
 </div>
