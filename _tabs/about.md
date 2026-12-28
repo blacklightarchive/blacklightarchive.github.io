@@ -31,4 +31,5 @@ Security findings are handled with care. We avoid unauthorized access, unnecessa
 
 ## Contact
 
-- GitHub: [Blacklight Archive](https://github.com/blacklightarchive)
+- GitHub: [Blacklight Archive](https://github.com/blacklightarchive){% if site.social.email %}
+- Private reports: [{{ site.social.email }}](mailto:{{ site.social.email }}){% endif %}

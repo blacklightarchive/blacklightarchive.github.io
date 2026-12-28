@@ -12,3 +12,12 @@ Jekyll::Hooks.register :posts, :post_init do |post|
   end
 
 end
+
+# A bare number such as "tags: [2026]" would stop the build, so read it as text. Drop empty entries
+Jekyll::Hooks.register :site, :post_read do |site|
+  site.posts.docs.each do |post|
+    %w[tags categories].each do |key|
+      post.data[key] = post.data[key].map { |v| v.to_s.strip }.reject(&:empty?) if post.data[key].is_a?(Array)
+    end
+  end
+end

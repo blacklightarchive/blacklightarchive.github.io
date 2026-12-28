@@ -1,45 +1,56 @@
 ---
 layout: default
 ---
-<section class="wrap hero">
-  <div>
-    <h1>Exposing <mark>threats</mark>. Understanding risk.</h1>
-    <p>Blacklight Archive is a security research group focused on malware analysis, threat research, vulnerability discovery, and practical defensive insight.</p>
+<section class="hero" aria-label="Introduction">
+  <div class="stage" id="stage">
+    <div class="wrap">
+      <h1><span>Exposing</span> <span><mark>threats</mark>.</span> <span>Understanding</span> <span>risk.</span></h1>
+    </div>
+    <!-- written in invisible ink: only shows where the blacklight is -->
+    <div class="uv"><div class="wrap"><p id="how">How we work</p><ol aria-labelledby="how">
+      <li>Preserve evidence</li>
+      <li>Reproduce behavior</li>
+      <li>Separate fact from assumption</li>
+      <li>Document findings</li>
+      <li>Disclose responsibly</li>
+    </ol></div></div>
+    <div class="wrap lamp-wrap"><button type="button" class="lamp" id="lamp" hidden>Turn on the blacklight</button></div>
   </div>
-  <div class="id">
-    <img src="{{ site.avatar | relative_url }}" alt="Blacklight Archive">
-    <div class="row"><span>GROUP</span><b>Blacklight Archive</b></div>
-    <div class="row"><span>DISCIPLINES</span><b>Malware / Threat / Vulnerability</b></div>
-    <div class="row"><span>MISSION</span><b>Research with evidence</b></div>
+  <div class="wrap id-wrap"><div class="id">
+    <div class="paper"><img src="{{ site.avatar | relative_url }}" alt="Blacklight Archive"></div>
+  </div></div>
+  <div class="wrap intro">
+    <p>Blacklight Archive is a security research group focused on malware analysis, threat research, vulnerability discovery, and practical defensive insight.</p>
+    <a class="who" href="{{ '/about/' | relative_url }}">Who we are and how we work →</a>
   </div>
 </section>
 
-<div class="wrap">
+<div class="slabs" id="research">
+{%- comment -%} newest two posts as slabs, the rest as rows {%- endcomment -%}
 {%- assign posts = site.posts -%}
-{%- assign f = posts.first -%}
-{%- if f -%}
-  {%- include dbg-meta.html post=f -%}
-  <a class="big" href="{{ f.url | relative_url }}">
-    <div class="im"><img src="{{ p_img | relative_url }}" alt="{{ f.title | escape }}"><span class="sticker">NEW DROP!</span></div>
-    <div class="tx"><span class="cat">{{ p_cat }}</span><h2>{{ f.title }}</h2><p>{{ p_desc }}</p>
-      <div class="more"><span>{{ f.date | date: '%d %b %Y' }} / {{ p_mins }} MIN</span><span>READ →</span></div></div>
+{%- for p in posts limit:2 -%}
+  {%- include dbg-meta.html post=p %}
+  <a class="slab{% unless p_img == site.avatar %} pic{% endunless %}" href="{{ p.url | relative_url }}">
+    {% unless p_img == site.avatar %}<div class="im"><img src="{{ p_img | relative_url }}" alt=""></div>{% endunless %}
+    <div class="wrap">
+      {% if forloop.first %}<span class="sticker">NEW DROP!</span>{% endif %}
+      <h2>{{ p.title | escape }}</h2>
+      <p>{{ p_desc }}</p>
+      <div class="slab-side"><span>{{ p_cat }}</span><span>{{ p.date | date: '%d %b %Y' }}, {{ p_mins }} min</span></div>
+    </div>
   </a>
-
-  {%- assign cats = '' | split: '' -%}
-  {%- for p in posts offset:1 -%}{%- assign c = p.categories | last | default: 'Research' -%}{%- unless cats contains c -%}{%- assign cats = cats | push: c -%}{%- endunless -%}{%- endfor -%}
-  <div class="sh"><h3>ALL RESEARCH</h3>
-    <div class="filters" id="flt"><button class="on" data-c="*">ALL</button>{% for c in cats %}<button data-c="{{ c | slugify }}">{{ c }}</button>{% endfor %}</div>
-  </div>
-  <div class="grid" id="grid">
-  {%- for p in posts offset:1 -%}
-    {%- include dbg-meta.html post=p -%}
-    <a class="c" href="{{ p.url | relative_url }}" data-c="{{ p_cat | slugify }}">
-      <div class="im"><img src="{{ p_img | relative_url }}" alt="{{ p.title | escape }}" loading="lazy"></div>
-      <div class="bd"><span class="cat">{{ p_cat }}</span><h4>{{ p.title }}</h4><p>{{ p_desc }}</p>
-        <div class="ft"><span>{{ p.date | date: '%d %b %Y' }}</span><span>{{ p_mins }} MIN →</span></div></div>
-    </a>
-  {%- endfor -%}
-  </div>
-  <p class="empty" id="empty">// only the featured post lives here</p>
-{%- endif -%}
+{%- endfor %}
 </div>
+{%- if posts.size > 2 %}
+<div class="rows">
+{%- assign rest = site.home_posts | minus: 1 -%}
+{%- for p in posts offset:2 limit:rest -%}
+  {%- include dbg-meta.html post=p %}
+  <a href="{{ p.url | relative_url }}"><div class="wrap"><h2>{{ p.title | escape }}</h2><div class="slab-side"><span>{{ p_cat }}</span><span>{{ p.date | date: '%d %b %Y' }}</span></div></div></a>
+{%- endfor -%}
+{%- assign shown = site.home_posts | plus: 1 -%}
+{%- if posts.size > shown %}
+  <a class="go" href="{{ '/archives/' | relative_url }}"><div class="wrap"><b>See all {{ posts | size }} posts →</b></div></a>
+{%- endif %}
+</div>
+{%- endif %}

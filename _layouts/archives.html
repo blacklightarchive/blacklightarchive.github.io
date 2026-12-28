@@ -1,7 +1,8 @@
 ---
 layout: default
 ---
-<div class="wrap">
-  <div class="page-head"><h1><mark>Archives</mark></h1><p>{{ site.posts | size }} posts, newest first.</p></div>
-  {% include dbg-list.html posts=site.posts %}
+<div class="wrap split">
+  {%- capture note -%}Newest first, or <a href="{{ '/categories/' | relative_url }}">grouped by category</a>.{%- endcapture %}
+  {% include dbg-pane.html title="Archives" note=note at="archives" finder=true %}
+  <div class="posts">{% include dbg-list.html posts=site.posts text=true %}</div>
 </div>

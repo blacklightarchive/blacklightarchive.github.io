@@ -1,0 +1,19 @@
+{%- comment -%}
+  Left side of the list pages: the title and a way to every category.
+  Pass title=... and note=... and at="archives", "tags" or a category name to mark where you are. finder=true adds the search box.
+{%- endcomment -%}
+<div class="pane">
+  <h1{% if include.title.size > 10 %} class="long"{% endif %}>{{ include.title | escape }}</h1>
+  <p>{{ include.note }}</p>
+  {% if include.finder -%}
+  <div class="finder" id="finder" hidden><label for="find">Search posts</label><input id="find" type="search" placeholder="Try malware" autocomplete="off" spellcheck="false" enterkeyhint="search"><p id="found" role="status"></p><button type="button" id="find-all" hidden>Show all posts</button></div>
+  {%- endif %}
+  <nav aria-label="Browse posts">
+    <a href="{{ '/archives/' | relative_url }}"{% if include.at == 'archives' %} aria-current="page"{% endif %}>All posts <i>{{ site.posts | size }}</i></a>
+    {%- assign pane_cats = site.categories | sort -%}
+    {%- for c in pane_cats %}
+    <a href="{{ c[0] | slugify | url_encode | prepend: '/categories/' | append: '/' | relative_url }}"{% if include.at == c[0] %} aria-current="page"{% endif %}>{{ c[0] | escape }} <i>{{ c[1] | size }}</i></a>
+    {%- endfor %}
+    <a href="{{ '/tags/' | relative_url }}"{% if include.at == 'tags' %} aria-current="page"{% endif %}>Tags <i>{{ site.tags | size }}</i></a>
+  </nav>
+</div>

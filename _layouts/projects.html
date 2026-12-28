@@ -1,22 +1,17 @@
 ---
 layout: default
 ---
-<div class="wrap">
-  <div class="page-head"><h1>{{ page.title }}</h1></div>
-  {% assign projects = site.projects | sort: 'date' | reverse %}
-  {% for project in projects %}
-  <a class="project-card" href="{{ project.repo_url }}" target="_blank" rel="noopener">
-    <div class="project-card-head">
-      <span class="cat">{% if project.category.first %}{{ project.category | join: " / " }}{% else %}{{ project.category }}{% endif %}</span>
-      <span class="project-link">GITHUB →</span>
-    </div>
-    <h2>{{ project.title }}</h2>
-    <p>{{ project.description }}</p>
-    <div class="project-tech">
-      {% for technology in project.technologies %}
-      <span>{{ technology }}</span>
-      {% endfor %}
-    </div>
-  </a>
-  {% endfor %}
+<div class="wrap"><div class="page-head"><h1>{{ page.title }}</h1></div></div>
+<div class="slabs">
+{%- assign projects = site.projects | sort: 'date' | reverse %}
+{%- for project in projects %}
+<a class="slab" href="{{ project.repo_url | escape }}" target="_blank" rel="noopener"><div class="wrap">
+  <h2>{{ project.title | escape }}</h2>
+  <p>{{ project.description | escape }}</p>
+  <div class="slab-side">
+    <span class="project-tech">{{ project.technologies | join: ' / ' | escape }}</span>
+    <span class="project-link">{% if project.repo_url == site.social.links.first %}Our GitHub →{% else %}See it on GitHub →{% endif %}</span>
+  </div>
+</div></a>
+{%- endfor %}
 </div>

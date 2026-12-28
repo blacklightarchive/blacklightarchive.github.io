@@ -1,7 +1,14 @@
 ---
 layout: default
 ---
-<div class="wrap">
-  <div class="page-head"><h1>Category: <mark>{{ page.title }}</mark></h1><p>{{ page.posts | size }} posts. <a href="{{ '/categories/' | relative_url }}">← all categories</a></p></div>
-  {% include dbg-list.html posts=page.posts %}
+<div class="wrap split">
+  {%- capture note -%}One of {{ site.categories | size }} <a href="{{ '/categories/' | relative_url }}">categories</a>.{%- endcapture %}
+  {% include dbg-pane.html title=page.title note=note at=page.title %}
+  <div class="posts">{% if page.posts.size < 4 -%}
+  <div class="grid">
+  {%- for p in page.posts -%}{%- include dbg-meta.html post=p %}
+    <a class="card" href="{{ p.url | relative_url }}"><div class="bd"><h2>{{ p.title | escape }}</h2><p>{{ p_desc }}</p><div class="ft"><span>{{ p.date | date: '%d %b %Y' }}</span><span>{{ p_mins }} MIN →</span></div></div></a>
+  {%- endfor %}
+  </div>
+  {%- else -%}{% include dbg-list.html posts=page.posts cat=false %}{%- endif %}</div>
 </div>

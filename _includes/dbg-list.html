@@ -1,12 +1,13 @@
-{%- comment -%} Year-grouped post list. Pass posts=... {%- endcomment -%}
+{%- comment -%} Year-grouped post list. Pass posts=..., cat=false to leave the category off each row, text=true to let the search box read the posts too. {%- endcomment -%}
 {%- assign last_year = '' -%}
+{%- assign show_cat = true -%}{%- if include.cat == false -%}{%- assign show_cat = false -%}{%- endif -%}
 {%- for p in include.posts -%}
   {%- assign y = p.date | date: '%Y' -%}
   {%- if y != last_year -%}
     {%- unless forloop.first -%}</div>{%- endunless -%}
-    <div class="year">{{ y }}</div><div class="list">
+    <h2 class="year">{{ y }}</h2><div class="list">
     {%- assign last_year = y -%}
   {%- endif -%}
-  <a href="{{ p.url | relative_url }}"><span class="d">{{ p.date | date: '%d %b' }}</span><b>{{ p.title }}</b><span class="cat">{{ p.categories | last }}</span></a>
+  <a href="{{ p.url | relative_url }}" data-find="{{ p.title | append: ' ' | append: p.description | downcase | escape }} {{ p.categories | join: ' ' | downcase | escape }} {{ p.tags | join: ' ' | downcase | escape }} {{ p.date | date: '%d %B %Y' | downcase }}{% if p.case_id %} {{ p.case_id | downcase }}{% endif %}{% if include.text %} {{ p.content | replace: '<', ' <' | strip_html | normalize_whitespace | downcase | escape_once }}{% endif %}"><b>{{ p.title | escape }}</b><span class="d">{{ p.date | date: '%d %b' }}</span>{% if p.case_id or show_cat and p.categories.size > 0 %}<span class="cat">{% if p.case_id %}{{ p.case_id }}{% else %}{{ p.categories | last | escape }}{% endif %}</span>{% endif %}</a>
   {%- if forloop.last -%}</div>{%- endif -%}
 {%- endfor -%}

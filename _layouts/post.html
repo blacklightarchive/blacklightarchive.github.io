@@ -7,24 +7,76 @@ layout: default
 <div class="wrap">
 <article class="art">
   <div class="hd">
-    <span class="cat">{{ page.categories | join: ' / ' }}</span>
-    <h1>{{ page.title }}</h1>
-    <div class="meta">
-      <span>{{ page.date | date: '%d.%m.%Y' }}</span><span>{{ mins }} MIN</span>
-      {%- for t in page.tags limit:8 -%}{%- assign ts = t | slugify | url_encode -%}<a href="{{ '/tags/' | append: ts | append: '/' | relative_url }}">#{{ t }}</a>{%- endfor -%}
+    {% if page.case_id %}<p class="case-no">{{ page.case_id }}</p>{% endif %}
+    {% if page.categories.size > 0 %}<span class="cat">{% for c in page.categories %}{% if site.categories[c].size > 1 %}<a href="{{ c | slugify | url_encode | prepend: '/categories/' | append: '/' | relative_url }}">{{ c | escape }}</a>{% else %}{{ c | escape }}{% endif %}{% unless forloop.last %} / {% endunless %}{% endfor %}</span>{% endif %}
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="lead">{{ page.description | escape }}</p>{% endif %}
+    {% if page.case_id %}{% if page.confidence or page.last_checked %}<dl class="facts">{% if page.confidence %}<div><dt><a href="{{ '/cases/' | relative_url }}#confidence">Confidence</a></dt><dd>{{ page.confidence | escape }}</dd></div>{% endif %}{% if page.last_checked %}<div><dt>Last checked</dt><dd>{{ page.last_checked | date: '%d %b %Y' }}</dd></div>{% endif %}</dl>{% endif %}{% endif %}
+    <div class="hd-ft"><div class="meta"><div class="when">
+      {%- if page.author -%}{%- assign who = site.data.authors[page.author] -%}<span>BY {{ who.name | default: page.author | escape }}</span>{%- endif -%}
+      <span>{{ page.date | date: '%d %b %Y' }}</span>
+      {%- if page.changes.first.date -%}{%- assign newest = page.changes | sort: 'date' | last -%}<a href="#post-changes">UPDATED {{ newest.date | date: '%d %b %Y' }}</a>{%- endif -%}
+      <span>{{ mins }} MIN</span></div>
+      {%- for t in page.tags limit:8 -%}{%- assign ts = t | slugify | url_encode -%}{%- comment -%} a tag only links once it leads to another post {%- endcomment -%}{% if site.tags[t].size > 1 %}<a href="{{ '/tags/' | append: ts | append: '/' | relative_url }}">#{{ t | escape }}</a>{% else %}<span class="tag">#{{ t | escape }}</span>{% endif %}{%- endfor -%}
     </div>
+    <button type="button" class="skim" id="skim" hidden>Skim with the blacklight</button></div>
   </div>
-  <img class="cover" src="{{ p_img | relative_url }}" alt="{{ page.title | escape }}">
   <div class="body{% if page.toc == false %} no-toc{% endif %}" id="post-body">
+    {% unless page.toc == false -%}<aside class="toc" id="toc" aria-label="On this page"><div class="in"><button type="button" class="t" aria-expanded="false">ON THIS PAGE</button><ol id="toc-list"></ol></div></aside>{% endunless %}
+    <div class="col">
+    {% unless p_img == site.avatar %}<img class="cover" src="{{ p_img | relative_url }}" alt="{{ page.title | escape }}">{% endunless %}
     <div class="prose" id="prose">
 {{ content }}
+{%- if page.files.first %}
+<h2 id="download-files">Files</h2>
+<ul class="files">
+{%- for f in page.files %}{%- assign name = f | split: '/' | last %}
+  <li><a href="{{ f | relative_url }}" download><b>{{ name | escape }}</b><span class="get">Download</span></a></li>
+{%- endfor %}
+</ul>
+{%- endif %}
+{%- if page.changes.first.date %}
+<h2 id="post-changes">Changes</h2>
+<dl class="changes">
+{%- assign log = page.changes | sort: 'date' | reverse %}
+{%- for c in log %}
+  <dt>{{ c.date | date: '%d %b %Y' }}</dt><dd>{{ c.note | escape }}</dd>
+{%- endfor %}
+</dl>
+{%- endif %}
+{%- if page.case_id %}
+<h2 id="cite">Cite this case</h2>
+<p>{% if page.author %}{{ who.name | default: page.author | escape }}, {% endif %}“{{ page.title | escape }}”, {{ site.title }}, {{ page.case_id }}, {{ page.date | date: '%d %b %Y' }}. {{ page.url | absolute_url }}</p>
+{%- endif %}
     </div>
-    {%- unless page.toc == false -%}<aside class="toc" id="toc"><div class="t">ON THIS PAGE</div><ol id="toc-list"></ol></aside>{%- endunless -%}
+    </div>
   </div>
 </article>
+{% include dbg-ink.html %}
 
-<nav class="post-nav">
-  {%- if page.previous -%}<a href="{{ page.previous.url | relative_url }}"><small>← OLDER</small><b>{{ page.previous.title }}</b></a>{%- else -%}<span></span>{%- endif -%}
-  {%- if page.next -%}<a class="nx" href="{{ page.next.url | relative_url }}"><small>NEWER →</small><b>{{ page.next.title }}</b></a>{%- endif -%}
-</nav>
+{%- assign cat = page.categories | last -%}
+{%- assign same = site.categories[cat] -%}
+{%- capture related -%}{%- assign n = 0 -%}
+  {%- for p in same -%}
+    {%- if p.url == page.url or p.url == page.previous.url or p.url == page.next.url or n == 3 -%}{%- continue -%}{%- endif -%}
+    {%- assign n = n | plus: 1 -%}
+    <a href="{{ p.url | relative_url }}"><span class="d">{{ p.date | date: '%d %b %Y' }}</span><b>{{ p.title | escape }}</b></a>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if n > 0 %}
+<section class="related">
+  <div class="sec-head"><h2>MORE IN {{ cat | upcase | escape }}</h2><a class="all" href="{{ cat | slugify | url_encode | prepend: '/categories/' | append: '/' | relative_url }}">All {{ same | size }} posts →</a></div>
+  <div class="list">{{ related }}</div>
+</section>
+{%- endif %}
+
 </div>
+{%- if page.previous or page.next %}
+<nav aria-label="More posts" class="post-nav">
+  {%- assign big = page.previous | default: page.next %}
+  <div class="slabs"><a class="slab" href="{{ big.url | relative_url }}"><div class="wrap"><small>{% if page.previous %}Older{% else %}Newer{% endif %} post</small><h2>{{ big.title | escape }}</h2></div></a></div>
+  {%- if page.previous and page.next %}
+  <div class="rows"><a href="{{ page.next.url | relative_url }}"><div class="wrap"><small>Newer post</small><h2>{{ page.next.title | escape }}</h2></div></a></div>
+  {%- endif %}
+</nav>
+{%- endif %}

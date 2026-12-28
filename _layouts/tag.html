@@ -1,7 +1,15 @@
 ---
 layout: default
 ---
-<div class="wrap">
-  <div class="page-head"><h1>Tag: <mark>#{{ page.title }}</mark></h1><p>{{ page.posts | size }} posts. <a href="{{ '/tags/' | relative_url }}">← all tags</a></p></div>
-  {% include dbg-list.html posts=page.posts %}
+{%- assign tag_name = page.title | prepend: '#' -%}
+<div class="wrap split">
+  {%- capture note -%}One of {{ site.tags | size }} <a href="{{ '/tags/' | relative_url }}">tags</a>.{%- endcapture %}
+  {% include dbg-pane.html title=tag_name note=note at="tags" %}
+  <div class="posts">{% if page.posts.size < 4 -%}
+  <div class="grid">
+  {%- for p in page.posts -%}{%- include dbg-meta.html post=p %}
+    <a class="card" href="{{ p.url | relative_url }}"><div class="bd"><span class="cat">{{ p_cat }}</span><h2>{{ p.title | escape }}</h2><p>{{ p_desc }}</p><div class="ft"><span>{{ p.date | date: '%d %b %Y' }}</span><span>{{ p_mins }} MIN →</span></div></div></a>
+  {%- endfor %}
+  </div>
+  {%- else -%}{% include dbg-list.html posts=page.posts %}{%- endif %}</div>
 </div>

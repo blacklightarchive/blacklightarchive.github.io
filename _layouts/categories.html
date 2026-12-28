@@ -2,11 +2,19 @@
 layout: default
 ---
 {%- assign sorted = site.categories | sort -%}
-<div class="wrap">
-  <div class="page-head"><h1><mark>Categories</mark></h1><p>{{ sorted | size }} categories.</p></div>
-  <div class="chips">
-  {%- for c in sorted -%}{%- assign cs = c[0] | slugify | url_encode -%}
-    <a href="{{ '/categories/' | append: cs | append: '/' | relative_url }}">{{ c[0] }}<i>{{ c[1] | size }}</i></a>
-  {%- endfor -%}
+<div class="wrap split">
+  {% include dbg-pane.html title="Categories" note="The latest posts in each." at="categories" %}
+  <div class="groups">
+  {%- for c in sorted -%}{%- assign cu = c[0] | slugify | url_encode | prepend: '/categories/' | append: '/' | relative_url %}
+    <section>
+      <h2><a href="{{ cu }}">{{ c[0] | escape }}</a></h2>
+      <div class="list">
+      {%- for p in c[1] limit:3 %}
+        <a href="{{ p.url | relative_url }}"><b>{{ p.title | escape }}</b><span class="d">{{ p.date | date: '%d %b %Y' }}</span></a>
+      {%- endfor %}
+      </div>
+      {% if c[1].size > 3 %}<a class="all" href="{{ cu }}">All {{ c[1] | size }} posts →</a>{% endif %}
+    </section>
+  {%- endfor %}
   </div>
 </div>
